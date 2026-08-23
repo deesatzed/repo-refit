@@ -12,6 +12,8 @@ packs, factorized model-by-control experiments, evidence-bounded dispositions,
 and a Change Impact Graph. It adapts existing AI inventories and evaluation
 runners instead of rebuilding those categories.
 
+**Project site:** [deesatzed.github.io/repo-refit](https://deesatzed.github.io/repo-refit/)
+
 ## Current status
 
 Only [Roadmap Section 0](GOAL.md) is active. It is a research-readiness gate for
@@ -23,6 +25,9 @@ Sections 1–6 are non-authorizing successor goals under [`goals/`](goals/). The
 cover method proof, compiler economics, a minimal compiler alpha, runner and
 HF/MLX interoperability, workflow assurance, and bounded release readiness.
 Each requires an exact promotion verdict from the preceding section.
+
+The public landing page is an educational summary of this program. It is not a
+claim that the RepoFit compiler or later roadmap sections are implemented.
 
 Start with:
 

@@ -204,3 +204,29 @@
 - Fresh portable verification after the roadmap update: `28 passed in 0.80s`.
 - Reconfirmed that `/Volumes/WS4TB/NewM` is not a Git worktree; no commit or diff
   claim was made.
+
+## RepoFit landing page — 2026-08-23
+
+- Added the approved landing-page design and implementation plans under
+  `docs/plans/`.
+- Built a dependency-free static page in `site/` with a repository-evidence
+  hero, unmet-need framing, six-step assurance method, factorized A-D/E
+  guardrail experiment, verified/active/gated status split, seven-stage roadmap,
+  evidence principles, and repository calls to action.
+- Kept public claims bounded: the page states that Section 0 is active, the
+  Living Node method experiment has not yet run, and the RepoFit compiler is not
+  implemented.
+- Added progressive mobile navigation, optional content reveals, reduced-motion
+  handling, semantic landmarks, visible focus, local-only runtime assets, and
+  no forms, analytics, cookies, external fonts, remote scripts, or API calls.
+- Added a GitHub Pages workflow that uploads only `site/` using official GitHub
+  actions.
+- Added nine portable landing-page contract tests. Focused verification:
+  `9 passed in 0.02s`.
+- Full portable verification after implementation: `37 passed in 1.01s`.
+- JavaScript syntax and Git whitespace checks passed. A bounded local HTTP
+  server returned 200 for `/`, `/styles.css`, and `/script.js`, then was stopped.
+- The workspace root is now a Git worktree on `main`, tracking `origin/main`,
+  following the prior initial repository publication.
+- Public deployment remains unverified until the workflow succeeds and
+  `https://deesatzed.github.io/repo-refit/` returns the new page.

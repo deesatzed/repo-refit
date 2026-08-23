@@ -152,3 +152,23 @@
 - This documentation approval does not itself execute Section 0 or authorize
   paid inference, private data, nested-repository edits, publishing, or
   deployment.
+
+## RepoFit public landing page — 2026-08-23
+
+- The user explicitly approved creating, committing, and publishing a RepoFit
+  landing page after reviewing its audience, message, visual direction, content
+  hierarchy, accessibility, and GitHub Pages approach.
+- Use a dependency-free static site under `site/` rather than adding React,
+  Vite, Jekyll, runtime APIs, persistence, analytics, external fonts, or remote
+  scripts. The page requires no application state or framework supply chain.
+- Deploy only `site/` through GitHub's official Pages workflow. Keep the source
+  artifact independently inspectable and functional without JavaScript.
+- Make education and project explanation the landing page's only function. It
+  is not RepoFit compiler code, model-experiment evidence, a dashboard, or
+  authority to begin a later roadmap goal.
+- Separate three states visibly: verified Model Lab substrate, active Section 0
+  research, and gated RepoFit capability. State that the method experiment has
+  not yet run and the compiler is not implemented.
+- Use an editorial technical visual system with CSS geometry, local system
+  fonts, accessible semantic HTML, keyboard-operable navigation, and reduced
+  motion. No generated or stock image is necessary for the first release.

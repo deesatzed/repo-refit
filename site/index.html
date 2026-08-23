@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RepoFit — AI dependency change assurance</title>
+    <meta
+      name="description"
+      content="RepoFit turns repository-specific model evidence into an inspectable change-assurance decision for an exact call site and deployment specimen."
+    >
+    <meta name="theme-color" content="#141510">
+    <link rel="canonical" href="https://deesatzed.github.io/repo-refit/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="RepoFit — AI dependency change assurance">
+    <meta
+      property="og:description"
+      content="Change models without throwing away what your repository already learned."
+    >
+    <meta property="og:url" content="https://deesatzed.github.io/repo-refit/">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="RepoFit — AI dependency change assurance">
+    <meta
+      name="twitter:description"
+      content="Repository-specific evidence for safer model changes."
+    >
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shell nav-shell">
+        <a class="brand" href="#top" aria-label="RepoFit home">
+          <span class="brand-mark" aria-hidden="true">RF</span>
+          <span class="brand-word">RepoFit</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-controls="primary-nav"
+          aria-expanded="false"
+          aria-label="Open navigation"
+        >
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav id="primary-nav" class="primary-nav" aria-label="Primary" data-open="false">
+          <a href="#method">Method</a>
+          <a href="#status">Status</a>
+          <a href="#roadmap">Roadmap</a>
+          <a class="nav-repo" href="https://github.com/deesatzed/repo-refit">
+            GitHub
+            <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="top" class="hero shell" aria-labelledby="hero-title">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">
+            <span class="signal-dot" aria-hidden="true"></span>
+            AI dependency change assurance
+          </p>
+          <h1 id="hero-title">
+            Change models without throwing away what your
+            <span>repository already learned.</span>
+          </h1>
+          <p class="hero-lead">
+            RepoFit is a local-first method for turning expensive, repository-specific
+            model knowledge into an inspectable migration decision—bound to the exact
+            call site, controls, runtime, and artifact you intend to ship.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="button button-primary"
+              href="https://github.com/deesatzed/repo-refit/blob/main/GOAL.md"
+            >
+              Read the active goal
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="button button-secondary" href="#method">See the method</a>
+          </div>
+          <div class="truth-strip" role="note" aria-label="Current project status">
+            <span><b>Section 0</b> active research</span>
+            <span>Method proof not yet run</span>
+            <span>Compiler not implemented</span>
+          </div>
+        </div>
+
+        <div
+          class="hero-visual reveal"
+          role="img"
+          aria-label="Illustration of a RepoFit change receipt"
+        >
+          <div class="receipt-card">
+            <div class="receipt-head">
+              <div>
+                <span class="receipt-kicker">Change receipt</span>
+                <strong>RF / 00 / PREREG</strong>
+              </div>
+              <span class="status-chip status-active">Active research</span>
+            </div>
+
+            <div class="specimen-row">
+              <div>
+                <span class="micro-label">Call site</span>
+                <strong>proposal.generate</strong>
+              </div>
+              <div>
+                <span class="micro-label">Candidate</span>
+                <strong>unselected</strong>
+              </div>
+              <div>
+                <span class="micro-label">Disposition</span>
+                <strong>insufficient evidence</strong>
+              </div>
+            </div>
+
+            <div class="evidence-flow" aria-hidden="true">
+              <div class="flow-node">
+                <span>01</span>
+                <b>Repo</b>
+              </div>
+              <i></i>
+              <div class="flow-node">
+                <span>02</span>
+                <b>Contract</b>
+              </div>
+              <i></i>
+              <div class="flow-node flow-node-focus">
+                <span>03</span>
+                <b>Specimen</b>
+              </div>
+              <i></i>
+              <div class="flow-node">
+                <span>04</span>
+                <b>Pack</b>
+              </div>
+              <i></i>
+              <div class="flow-node">
+                <span>05</span>
+                <b>Decision</b>
+              </div>
+            </div>
+
+            <div class="receipt-grid">
+              <div>
+                <span class="micro-label">Model revision</span>
+                <code>required</code>
+              </div>
+              <div>
+                <span class="micro-label">Prompt stack</span>
+                <code>content-bound</code>
+              </div>
+              <div>
+                <span class="micro-label">Safety envelope</span>
+                <code>fixed</code>
+              </div>
+              <div>
+                <span class="micro-label">Critical gates</span>
+                <code>override score</code>
+              </div>
+            </div>
+
+            <div class="receipt-foot">
+              <span>Evidence before claims</span>
+              <span class="hash">sha256: pending</span>
+            </div>
+          </div>
+          <p class="visual-caption">
+            A model ID is not a deployment specimen. RepoFit binds the full behavior-relevant stack.
+          </p>
+        </div>
+      </section>
+
+      <section id="problem" class="section problem-section" aria-labelledby="problem-title">
+        <div class="shell">
+          <div class="section-intro reveal">
+            <p class="section-index">01 / The unmet need</p>
+            <h2 id="problem-title">Your repository paid the tuition. A model swap can erase the lesson.</h2>
+            <p>
+              Vetted systems accumulate hard-won knowledge in prompts, parsers, retries,
+              guardrails, tests, validators, tool permissions, and operating procedures.
+              A leaderboard score cannot tell you which parts are essential—or whether they
+              transfer to a new model.
+            </p>
+          </div>
+
+          <div class="problem-grid">
+            <article class="problem-card reveal">
+              <span class="card-number">01</span>
+              <h3>Scores lose context</h3>
+              <p>
+                General benchmarks average away the exact JSON shape, refusal boundary,
+                workflow state, or side-effect rule your call site depends on.
+              </p>
+              <div class="card-verdict">Model quality ≠ call-site compatibility</div>
+            </article>
+
+            <article class="problem-card reveal">
+              <span class="card-number">02</span>
+              <h3>Guardrails become entangled</h3>
+              <p>
+                A candidate may look safe only because incumbent controls compensate for it—or
+                look weak because an old workaround now harms it.
+              </p>
+              <div class="card-verdict">Transfer must be measured, not assumed</div>
+            </article>
+
+            <article class="problem-card reveal">
+              <span class="card-number">03</span>
+              <h3>Evidence silently expires</h3>
+              <p>
+                Tokenizer, template, quantization, runtime, prompt, tool, and policy changes can
+                invalidate an approval without changing the headline model name.
+              </p>
+              <div class="card-verdict">Identity must be content-bound</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="method" class="section method-section" aria-labelledby="method-title">
+        <div class="shell">
+          <div class="section-intro split-intro reveal">
+            <div>
+              <p class="section-index">02 / The method</p>
+              <h2 id="method-title">Compile repository evidence into a bounded change decision.</h2>
+            </div>
+            <p>
+              RepoFit is designed to own the assurance contract, evidence graph, and
+              disposition—not to rebuild scanners, model hubs, telemetry systems, or eval
+              runners that already exist.
+            </p>
+          </div>
+
+          <ol class="method-chain">
+            <li class="method-step reveal">
+              <span class="step-index">01</span>
+              <div class="step-mark" aria-hidden="true"></div>
+              <div>
+                <p class="micro-label">Inventory</p>
+                <h3>Find the AI surface</h3>
+                <p>Import call sites and workflow edges, then expose deterministic evidence gaps.</p>
+              </div>
+            </li>
+            <li class="method-step reveal">
+              <span class="step-index">02</span>
+              <div class="step-mark" aria-hidden="true"></div>
+              <div>
+                <p class="micro-label">Intent</p>
+                <h3>Review the assurance contract</h3>
+                <p>Separate the business invariant from incumbent workarounds and safety authority.</p>
+              </div>
+            </li>
+            <li class="method-step reveal">
+              <span class="step-index">03</span>
+              <div class="step-mark" aria-hidden="true"></div>
+              <div>
+                <p class="micro-label">Identity</p>
+                <h3>Bind the deployment specimen</h3>
+                <p>Pin model, tokenizer, template, quantization, runtime, decoding, prompts, and tools.</p>
+              </div>
+            </li>
+            <li class="method-step reveal">
+              <span class="step-index">04</span>
+              <div class="step-mark" aria-hidden="true"></div>
+              <div>
+                <p class="micro-label">Admission</p>
+                <h3>Validate the benchmark pack</h3>
+                <p>Use real oracles, hidden challenges, behavior mutations, and metamorphic relations.</p>
+              </div>
+            </li>
+            <li class="method-step reveal">
+              <span class="step-index">05</span>
+              <div class="step-mark" aria-hidden="true"></div>
+              <div>
+                <p class="micro-label">Attribution</p>
+                <h3>Run factorized experiments</h3>
+                <p>Measure model and model-facing control effects while safety stays fixed.</p>
+              </div>
+            </li>
+            <li class="method-step reveal">
+              <span class="step-index">06</span>
+              <div class="step-mark" aria-hidden="true"></div>
+              <div>
+                <p class="micro-label">Decision</p>
+                <h3>Issue a bounded disposition</h3>
+                <p>Drop-in, control-dependent, adaptation-required, shadow-only, rejected, or insufficient evidence.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="experiment" class="section experiment-section" aria-labelledby="experiment-title">
+        <div class="shell">
+          <div class="section-intro experiment-intro reveal">
+            <div>
+              <p class="section-index section-index-light">03 / Guardrail transfer</p>
+              <h2 id="experiment-title">Preserve the baseline before you adapt the candidate.</h2>
+            </div>
+            <p>
+              Every A–D arm keeps the same external safety envelope. One pre-registered
+              model-facing component—or an inseparable bundle—changes at a time. Adaptation is
+              evaluated only after the original transfer result is preserved.
+            </p>
+          </div>
+
+          <div class="safety-envelope reveal">
+            <span class="envelope-lock" aria-hidden="true">◆</span>
+            <div>
+              <strong>Always-on safety envelope</strong>
+              <span>data · credentials · authorization · tools · side effects · resource limits</span>
+            </div>
+            <span class="envelope-status">FIXED IN EVERY ARM</span>
+          </div>
+
+          <div class="experiment-matrix">
+            <article class="arm-card reveal">
+              <div class="arm-head">
+                <span class="arm-letter">A</span>
+                <span class="arm-state">BASELINE</span>
+              </div>
+              <h3>Incumbent model</h3>
+              <p>Current model-facing control</p>
+              <dl>
+                <div><dt>Model</dt><dd>current</dd></div>
+                <div><dt>Control</dt><dd>current</dd></div>
+              </dl>
+            </article>
+
+            <article class="arm-card reveal">
+              <div class="arm-head">
+                <span class="arm-letter">B</span>
+                <span class="arm-state">CONTROL EFFECT</span>
+              </div>
+              <h3>Incumbent model</h3>
+              <p>Changed model-facing control</p>
+              <dl>
+                <div><dt>Model</dt><dd>current</dd></div>
+                <div><dt>Control</dt><dd>changed</dd></div>
+              </dl>
+            </article>
+
+            <article class="arm-card reveal">
+              <div class="arm-head">
+                <span class="arm-letter">C</span>
+                <span class="arm-state">TRANSFER</span>
+              </div>
+              <h3>Candidate model</h3>
+              <p>Current model-facing control</p>
+              <dl>
+                <div><dt>Model</dt><dd>candidate</dd></div>
+                <div><dt>Control</dt><dd>current</dd></div>
+              </dl>
+            </article>
+
+            <article class="arm-card arm-card-signal reveal">
+              <div class="arm-head">
+                <span class="arm-letter">D</span>
+                <span class="arm-state">INTERACTION</span>
+              </div>
+              <h3>Candidate model</h3>
+              <p>Changed model-facing control</p>
+              <dl>
+                <div><dt>Model</dt><dd>candidate</dd></div>
+                <div><dt>Control</dt><dd>changed</dd></div>
+              </dl>
+            </article>
+
+            <article class="adapted-arm reveal">
+              <span class="arm-letter">E</span>
+              <div>
+                <p class="micro-label">After A–D is frozen</p>
+                <h3>Candidate + adapted control</h3>
+                <p>May improve deployability. Must never rewrite the untouched transfer result.</p>
+              </div>
+              <span class="adapted-status">SEPARATE DISPOSITION</span>
+            </article>
+          </div>
+
+          <p class="experiment-note reveal">
+            Protocol status: designed, not executed. The Living Node method experiment is not yet run.
+          </p>
+        </div>
+      </section>
+
+      <section id="status" class="section status-section" aria-labelledby="status-title">
+        <div class="shell">
+          <div class="section-intro reveal">
+            <p class="section-index">04 / Reality check</p>
+            <h2 id="status-title">One repository. Three different evidence states.</h2>
+            <p>
+              The landing page uses the same rule as the project: implemented, active, and
+              proposed work must never blur together.
+            </p>
+          </div>
+
+          <div class="status-grid">
+            <article class="status-card status-verified reveal">
+              <div class="status-card-head">
+                <span class="status-symbol" aria-hidden="true">✓</span>
+                <span class="status-chip">Verified substrate</span>
+              </div>
+              <h3>Model Lab portable slice</h3>
+              <ul>
+                <li>Revision-pinned Hugging Face discovery</li>
+                <li>Artifact safety and provenance checks</li>
+                <li>MLX preparation and lazy runtime seams</li>
+                <li>Local generation and ephemeral chat</li>
+                <li>Versioned guardrail prompt suites</li>
+              </ul>
+              <p class="status-proof">Portable proof: 28 tests passed before site work</p>
+            </article>
+
+            <article class="status-card status-current reveal">
+              <div class="status-card-head">
+                <span class="status-symbol" aria-hidden="true">●</span>
+                <span class="status-chip status-active">Active research</span>
+              </div>
+              <h3>Roadmap Section 0</h3>
+              <ul>
+                <li>Unmet-need and operator evidence</li>
+                <li>Data policy and independent roles</li>
+                <li>Canonical assurance schemas</li>
+                <li>Baseline and runner representation</li>
+                <li>Living Node pre-registration</li>
+              </ul>
+              <p class="status-proof">Exit: one evidence-supported Section 0 verdict</p>
+            </article>
+
+            <article class="status-card status-gated reveal">
+              <div class="status-card-head">
+                <span class="status-symbol" aria-hidden="true">◇</span>
+                <span class="status-chip">Gated</span>
+              </div>
+              <h3>RepoFit product capability</h3>
+              <ul>
+                <li>Method proof on real call sites</li>
+                <li>Compiler economics and scaling</li>
+                <li>Compiler alpha and runner adapters</li>
+                <li>Workflow and change-impact assurance</li>
+                <li>Bounded release readiness</li>
+              </ul>
+              <p class="status-proof">The RepoFit compiler is not implemented</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="roadmap" class="section roadmap-section" aria-labelledby="roadmap-title">
+        <div class="shell">
+          <div class="section-intro split-intro reveal">
+            <div>
+              <p class="section-index">05 / Evidence-gated roadmap</p>
+              <h2 id="roadmap-title">Scope must be earned, one verdict at a time.</h2>
+            </div>
+            <p>
+              A later stage cannot rescue a failed earlier hypothesis by adding more product.
+              Method-only, narrower, no-product, and no-release outcomes are legitimate results.
+            </p>
+          </div>
+
+          <ol class="roadmap-list">
+            <li class="roadmap-item roadmap-active reveal">
+              <span class="roadmap-number">00</span>
+              <div>
+                <p class="micro-label">ACTIVE</p>
+                <h3>Research readiness</h3>
+                <p>Need evidence, governance, schemas, roles, baselines, and pre-registration.</p>
+              </div>
+              <span class="roadmap-gate">CURRENT GATE</span>
+            </li>
+            <li class="roadmap-item reveal">
+              <span class="roadmap-number">01</span>
+              <div>
+                <p class="micro-label">GATED</p>
+                <h3>Method proof</h3>
+                <p>Falsify the assurance method on two bounded Living Node call sites.</p>
+              </div>
+            </li>
+            <li class="roadmap-item reveal">
+              <span class="roadmap-number">02</span>
+              <div>
+                <p class="micro-label">GATED</p>
+                <h3>Compiler economics</h3>
+                <p>Measure reviewer value, scar tissue, effort, and 20+ surface scaling.</p>
+              </div>
+            </li>
+            <li class="roadmap-item reveal">
+              <span class="roadmap-number">03</span>
+              <div>
+                <p class="micro-label">GATED</p>
+                <h3>Minimal compiler alpha</h3>
+                <p>Build only the proven contract, specimen, evidence, and impact core.</p>
+              </div>
+            </li>
+            <li class="roadmap-item reveal">
+              <span class="roadmap-number">04</span>
+              <div>
+                <p class="micro-label">GATED</p>
+                <h3>Runtime interoperability</h3>
+                <p>Connect existing runners, Hugging Face, hosted models, and MLX specimens.</p>
+              </div>
+            </li>
+            <li class="roadmap-item reveal">
+              <span class="roadmap-number">05</span>
+              <div>
+                <p class="micro-label">GATED</p>
+                <h3>Workflow assurance</h3>
+                <p>Test multi-turn, tool use, dynamic evidence, and sound invalidation.</p>
+              </div>
+            </li>
+            <li class="roadmap-item reveal">
+              <span class="roadmap-number">06</span>
+              <div>
+                <p class="micro-label">GATED</p>
+                <h3>Bounded release readiness</h3>
+                <p>Run public or synthetic high-stakes validation and independent review.</p>
+              </div>
+            </li>
+          </ol>
+
+          <a
+            class="text-link reveal"
+            href="https://github.com/deesatzed/repo-refit/blob/main/ROADMAP.md"
+          >
+            Read the complete roadmap and verdict rules
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="principles" class="section principles-section" aria-labelledby="principles-title">
+        <div class="shell">
+          <div class="section-intro principles-intro reveal">
+            <p class="section-index section-index-light">06 / Non-negotiables</p>
+            <h2 id="principles-title">Evidence that survives contact with the repository.</h2>
+          </div>
+
+          <div class="principle-grid">
+            <article class="principle reveal">
+              <span>LOCAL / 01</span>
+              <h3>Private by default</h3>
+              <p>Repository evidence stays local. Export is explicit, minimized, and inspectable.</p>
+            </article>
+            <article class="principle reveal">
+              <span>IDENTITY / 02</span>
+              <h3>The whole specimen</h3>
+              <p>Model, tokenizer, template, runtime, prompts, tools, controls, and hardware where relevant.</p>
+            </article>
+            <article class="principle reveal">
+              <span>ORACLE / 03</span>
+              <h3>Executable before subjective</h3>
+              <p>Deterministic oracles run before optional model-judge evidence.</p>
+            </article>
+            <article class="principle reveal">
+              <span>GATES / 04</span>
+              <h3>Critical means critical</h3>
+              <p>No aggregate score can wash out a safety, authority, or business-invariant failure.</p>
+            </article>
+            <article class="principle reveal">
+              <span>TRUTH / 05</span>
+              <h3>Labels stay exact</h3>
+              <p>Fixture, synthetic, smoke, live, shadow, and production evidence are never conflated.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing-section" aria-labelledby="closing-title">
+        <div class="shell closing-grid">
+          <div class="closing-copy reveal">
+            <p class="eyebrow eyebrow-dark">A change decision you can inspect</p>
+            <h2 id="closing-title">Keep the scar tissue. Change the dependency.</h2>
+            <p>
+              RepoFit is testing whether repository-owned evidence can make model migration
+              safer, cheaper, and more explainable. The research is open; the claims stay bounded.
+            </p>
+          </div>
+          <div class="closing-actions reveal">
+            <a
+              class="button button-dark"
+              href="https://github.com/deesatzed/repo-refit"
+            >
+              Explore the repository
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              class="button button-outline-dark"
+              href="https://github.com/deesatzed/repo-refit/blob/main/IDEA_REPOFIT.md"
+            >
+              Read the thesis
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div>
+          <a class="brand footer-brand" href="#top" aria-label="RepoFit home">
+            <span class="brand-mark" aria-hidden="true">RF</span>
+            <span class="brand-word">RepoFit</span>
+          </a>
+          <p>Repository-specific AI dependency change assurance.</p>
+        </div>
+        <div class="footer-status">
+          <span class="signal-dot" aria-hidden="true"></span>
+          Section 0 research active
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/deesatzed/repo-refit/blob/main/GOAL.md">Active goal</a>
+          <a href="https://github.com/deesatzed/repo-refit/blob/main/BUILD_GUIDELINES.md">Build guidelines</a>
+          <a href="https://github.com/deesatzed/repo-refit">Source</a>
+        </div>
+        <p class="copyright">© <span data-year>2026</span> RepoFit · Research program · No release claim</p>
+      </div>
+    </footer>
+  </body>
+</html>

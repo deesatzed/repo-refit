@@ -1,6 +1,11 @@
 # Active Goal — RepoFit Section 0: Research Readiness
 
-Status: ACTIVE
+Status: BLOCKED
+
+Blocking condition: three bounded independent-review attempts produced no
+substantive report, all pilot roles remain unassigned, and independent
+owner/operator need evidence is absent. The root contract remains the sole
+authority; no successor is promoted.
 
 Run with: `/goal GOAL.md`
 
@@ -49,7 +54,7 @@ PROOF OF DONE:
 - `docs/research/repofit/SECTION_0_AUDIT.md` contains an independent bounded
   review and Codex adjudication of every recommendation.
 - `artifacts/repofit/section-0/changed-files.txt` lists every Section 0 file and
-  SHA-256 because the workspace root is not a Git repository.
+  SHA-256 as an evidence-integrity manifest independent of Git history.
 - `artifacts/repofit/section-0/VERDICT.md` records exactly one allowed verdict,
   the evidence behind it, failed gates, unknowns, and residual risks.
 - `pytest -q` passes without importing MLX, requiring a Metal device, making

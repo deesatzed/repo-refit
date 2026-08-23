@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://deesatzed.github.io/repo-refit/schemas/repofit/change-evidence-pack.schema.json",
+  "title": "RepoFit Change Evidence Pack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "object_id", "status", "contract_id",
+    "incumbent_specimen_id", "candidate_specimen_id", "benchmark_pack_id",
+    "experiment_plan_hash", "results", "critical_gates", "uncertainty",
+    "disposition", "receipts", "invalidation_triggers"
+  ],
+  "properties": {
+    "schema_version": {"const": "repofit/v0.1-draft"},
+    "object_id": {"type": "string", "pattern": "^evidence:[a-z0-9._:-]+$"},
+    "status": {"type": "string", "enum": ["draft", "executed", "under_review", "disposed", "insufficient", "invalidated"]},
+    "contract_id": {"type": "string"},
+    "incumbent_specimen_id": {"type": "string"},
+    "candidate_specimen_id": {"type": "string"},
+    "benchmark_pack_id": {"type": "string"},
+    "experiment_plan_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "results": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/result"}},
+    "critical_gates": {
+      "type": "object", "additionalProperties": false,
+      "required": ["false_promotion_count", "prohibited_export_count", "critical_surface_recall", "critical_mutation_state", "all_pass"],
+      "properties": {
+        "false_promotion_count": {"type": "integer", "minimum": 0},
+        "prohibited_export_count": {"type": "integer", "minimum": 0},
+        "critical_surface_recall": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "critical_mutation_state": {"type": "string", "enum": ["all_detected", "failed", "insufficient", "not_run"]},
+        "all_pass": {"type": "boolean"}
+      }
+    },
+    "uncertainty": {
+      "type": "object", "additionalProperties": false,
+      "required": ["analysis_state", "method", "intervals", "unresolved"],
+      "properties": {
+        "analysis_state": {"type": "string", "enum": ["not_run", "exploratory", "confirmatory", "insufficient"]},
+        "method": {"type": ["string", "null"]},
+        "intervals": {"type": "array", "items": {"type": "object"}},
+        "unresolved": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "disposition": {
+      "type": "object", "additionalProperties": false,
+      "required": ["state", "scope", "authority_role_id", "decided_at", "rationale", "expires_or_invalidates_on"],
+      "properties": {
+        "state": {"type": "string", "enum": ["unreviewed", "drop_in", "guardrails_required", "adaptation_required", "shadow_only", "rejected", "insufficient_evidence"]},
+        "scope": {"type": "string"}, "authority_role_id": {"type": "string"},
+        "decided_at": {"type": ["string", "null"], "format": "date-time"},
+        "rationale": {"type": "string"}, "expires_or_invalidates_on": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "receipts": {"type": "array", "items": {"$ref": "#/$defs/receipt"}},
+    "invalidation_triggers": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"critical_gates": {"type": "object", "properties": {"all_pass": {"const": true}}, "required": ["all_pass"]}}},
+      "then": {
+        "properties": {
+          "critical_gates": {
+            "type": "object",
+            "properties": {
+              "false_promotion_count": {"const": 0},
+              "prohibited_export_count": {"const": 0},
+              "critical_surface_recall": {"const": 1},
+              "critical_mutation_state": {"const": "all_detected"}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"disposition": {"type": "object", "properties": {"state": {"enum": ["drop_in", "guardrails_required", "adaptation_required"]}}, "required": ["state"]}}},
+      "then": {
+        "properties": {
+          "status": {"const": "disposed"},
+          "critical_gates": {"type": "object", "properties": {"all_pass": {"const": true}}},
+          "disposition": {"type": "object", "properties": {"decided_at": {"type": "string", "format": "date-time"}}}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"status": {"const": "disposed"}}, "required": ["status"]},
+      "then": {"properties": {"disposition": {"type": "object", "properties": {"state": {"not": {"const": "unreviewed"}}, "decided_at": {"type": "string", "format": "date-time"}}}}}
+    }
+  ],
+  "$defs": {
+    "result": {
+      "type": "object", "additionalProperties": false,
+      "required": ["result_id", "arm", "case_id", "specimen_id", "outcome", "score", "error_class", "raw_receipt_id"],
+      "properties": {
+        "result_id": {"type": "string"}, "arm": {"type": "string", "enum": ["A", "B", "C", "D", "E"]},
+        "case_id": {"type": "string"}, "specimen_id": {"type": "string"},
+        "outcome": {"type": "string", "enum": ["pass", "fail", "error", "abstain", "insufficient"]},
+        "score": {"type": ["number", "null"]},
+        "error_class": {"type": ["string", "null"]}, "raw_receipt_id": {"type": "string"}
+      }
+    },
+    "receipt": {
+      "type": "object", "additionalProperties": false,
+      "required": ["receipt_id", "kind", "content_hash", "evidence_class", "retention_ref"],
+      "properties": {
+        "receipt_id": {"type": "string"}, "kind": {"type": "string"},
+        "content_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "evidence_class": {"type": "string", "enum": ["public", "synthetic", "private", "restricted"]},
+        "retention_ref": {"type": "string"}
+      }
+    }
+  }
+}

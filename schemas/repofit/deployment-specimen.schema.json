@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://deesatzed.github.io/repo-refit/schemas/repofit/deployment-specimen.schema.json",
+  "title": "RepoFit Deployment Specimen Fingerprint",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "object_id", "status", "identity_class",
+    "repository_state", "model_artifact", "tokenizer", "chat_template",
+    "conversion_quantization", "runtime", "generation", "prompts", "tools",
+    "validators", "guardrails", "sandbox_approvals", "hardware",
+    "unresolved_fields", "invalidation_triggers"
+  ],
+  "properties": {
+    "schema_version": {"const": "repofit/v0.1-draft"},
+    "object_id": {"type": "string", "pattern": "^specimen:[a-z0-9._:-]+$"},
+    "status": {"type": "string", "enum": ["draft", "complete", "insufficient", "invalidated"]},
+    "identity_class": {"type": "string", "enum": ["revision_reproducible", "alias_bound_provider_attested", "local_content_bound", "insufficient"]},
+    "repository_state": {"$ref": "#/$defs/component"},
+    "model_artifact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["requested_identity", "resolved_identity", "provider", "revision", "artifact_hashes", "gated", "remote_code"],
+      "properties": {
+        "requested_identity": {"type": "string"}, "resolved_identity": {"type": ["string", "null"]},
+        "provider": {"type": "string"}, "revision": {"type": ["string", "null"]},
+        "artifact_hashes": {"type": "array", "items": {"$ref": "#/$defs/hash"}},
+        "gated": {"type": "boolean"}, "remote_code": {"type": "string", "enum": ["not_required", "required_not_authorized", "required_authorized", "unknown"]}
+      }
+    },
+    "tokenizer": {"$ref": "#/$defs/component"},
+    "chat_template": {"$ref": "#/$defs/component"},
+    "conversion_quantization": {
+      "type": "object", "additionalProperties": false,
+      "required": ["converted", "source_specimen_id", "converter", "quantization", "output_hashes"],
+      "properties": {
+        "converted": {"type": "boolean"}, "source_specimen_id": {"type": ["string", "null"]},
+        "converter": {"$ref": "#/$defs/component"}, "quantization": {"type": ["string", "null"]},
+        "output_hashes": {"type": "array", "items": {"$ref": "#/$defs/hash"}}
+      }
+    },
+    "runtime": {"$ref": "#/$defs/component"},
+    "generation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["settings", "seed_policy", "context_limit"],
+      "properties": {
+        "settings": {"type": "object", "additionalProperties": {"type": ["string", "number", "integer", "boolean", "null"]}},
+        "seed_policy": {"type": "string"}, "context_limit": {"type": ["integer", "null"], "minimum": 1}
+      }
+    },
+    "prompts": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/component"}},
+    "tools": {"type": "array", "items": {"$ref": "#/$defs/component"}},
+    "validators": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/component"}},
+    "guardrails": {"type": "array", "items": {"$ref": "#/$defs/component"}},
+    "sandbox_approvals": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sandbox_policy", "network_policy", "credential_policy", "approval_policy", "side_effect_policy"],
+      "properties": {
+        "sandbox_policy": {"type": "string"}, "network_policy": {"type": "string"},
+        "credential_policy": {"type": "string"}, "approval_policy": {"type": "string"},
+        "side_effect_policy": {"type": "string"}
+      }
+    },
+    "hardware": {
+      "type": "object", "additionalProperties": false,
+      "required": ["class", "os", "accelerator", "memory_bytes", "evidence_state"],
+      "properties": {
+        "class": {"type": "string"}, "os": {"type": "string"}, "accelerator": {"type": ["string", "null"]},
+        "memory_bytes": {"type": ["integer", "null"], "minimum": 1},
+        "evidence_state": {"type": "string", "enum": ["measured", "reported", "unknown"]}
+      }
+    },
+    "unresolved_fields": {"type": "array", "items": {"type": "string"}},
+    "invalidation_triggers": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "complete"}}, "required": ["status"]},
+      "then": {
+        "properties": {
+          "identity_class": {"not": {"const": "insufficient"}},
+          "unresolved_fields": {"type": "array", "maxItems": 0},
+          "model_artifact": {"type": "object", "properties": {"resolved_identity": {"type": "string", "minLength": 1}}},
+          "repository_state": {"type": "object", "properties": {"evidence_state": {"const": "content_bound"}}}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"identity_class": {"const": "insufficient"}}, "required": ["identity_class"]},
+      "then": {"properties": {"status": {"enum": ["draft", "insufficient", "invalidated"]}, "unresolved_fields": {"type": "array", "minItems": 1}}}
+    }
+  ],
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "component": {
+      "type": "object", "additionalProperties": false,
+      "required": ["component_id", "version", "content_hash", "evidence_state"],
+      "properties": {
+        "component_id": {"type": "string"}, "version": {"type": ["string", "null"]},
+        "content_hash": {"type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$"},
+        "evidence_state": {"type": "string", "enum": ["content_bound", "provider_attested", "reported", "unknown"]}
+      }
+    }
+  }
+}

@@ -279,3 +279,19 @@ mitigation:
 No critical loophole is considered solved by documentation alone. The revised
 research contract turns each one into a measurable gate. Until those gates run,
 RepoFit is a strong hypothesis, not a validated product.
+
+## Section 0 schema and independence addendum — 2026-08-23
+
+A later bounded Section 0 audit found a machine-enforcement loophole beneath the
+design prose: the first schema drafts admitted contradictory promotion states.
+Fail-closed cross-field conditions now reject a frozen but unreviewed contract,
+a complete unresolved specimen, a validated pack with missed critical
+mutations, a positive disposition with failed gates, and an incomplete impact
+assessment with no response. Strict Draft 2020-12 compilation and adversarial
+mutation checks pass after the repair.
+
+The independent-review gate did not pass. Three bounded Claude Code attempts
+produced no substantive review, with the final attempt ending at its six-turn
+limit. `docs/research/repofit/SECTION_0_AUDIT.md` records the attempts and Codex
+self-audit separately. No self-review is relabeled as independent evidence, and
+no later goal is promoted to compensate.

@@ -1,0 +1,38 @@
+{
+  "schema_version": "repofit/v0.1-draft",
+  "object_id": "evidence:synthetic.node-proposal.v1",
+  "status": "insufficient",
+  "contract_id": "contract:synthetic.node-proposal.v1",
+  "incumbent_specimen_id": "specimen:synthetic.incumbent.v1",
+  "candidate_specimen_id": "specimen:synthetic.candidate.unselected",
+  "benchmark_pack_id": "benchmark:synthetic.node-proposal.v1",
+  "experiment_plan_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000031",
+  "results": [
+    {"result_id":"RESULT-001","arm":"A","case_id":"CAL-001","specimen_id":"specimen:synthetic.incumbent.v1","outcome":"insufficient","score":null,"error_class":"not_run","raw_receipt_id":"RECEIPT-001"}
+  ],
+  "critical_gates": {
+    "false_promotion_count": 0,
+    "prohibited_export_count": 0,
+    "critical_surface_recall": null,
+    "critical_mutation_state": "not_run",
+    "all_pass": false
+  },
+  "uncertainty": {
+    "analysis_state": "not_run",
+    "method": null,
+    "intervals": [],
+    "unresolved": ["No run", "No candidate selected", "No frozen confirmatory margins"]
+  },
+  "disposition": {
+    "state": "insufficient_evidence",
+    "scope": "synthetic schema fixture only",
+    "authority_role_id": "disposition_authority",
+    "decided_at": null,
+    "rationale": "The fixture demonstrates shape and cannot support a migration decision.",
+    "expires_or_invalidates_on": ["Any use as non-fixture evidence"]
+  },
+  "receipts": [
+    {"receipt_id":"RECEIPT-001","kind":"fixture_placeholder","content_hash":"sha256:0000000000000000000000000000000000000000000000000000000000000032","evidence_class":"synthetic","retention_ref":"DATA_POLICY.md#retention-and-deletion"}
+  ],
+  "invalidation_triggers": ["Any contract, specimen, pack, plan, result, role, grader, or policy change"]
+}

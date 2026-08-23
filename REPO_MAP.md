@@ -2,7 +2,12 @@
 
 ## Workspace truth
 
-The workspace contains one root Model Lab project and seven independent, clean Git repositories. The root is not a Git repository, so its truth files govern Model Lab only. Several repositories are third-party reference implementations, not code owned by this workspace; product ideas must distinguish owned methods from borrowed methods or dependencies.
+The workspace contains one root RepoFit/Model Lab Git repository and seven
+independent nested Git repositories. Root truth files govern the root project;
+nested repository truth and history remain separate. Several nested repositories
+are third-party reference implementations, not code owned by this workspace;
+product ideas must distinguish owned methods from borrowed methods or
+dependencies.
 
 ## Root Model Lab
 

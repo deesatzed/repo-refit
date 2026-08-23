@@ -247,9 +247,9 @@ Python implementation library.
   explicitly changes them.
 - Use `apply_patch` for deliberate file edits and formatting tools only for
   mechanical rewrites.
-- The workspace root is currently not a Git repository. Do not claim commits,
-  branches, or `git diff` verification until repository initialization is
-  separately authorized and verified.
+- The workspace root is a Git repository. Use Git status/diff evidence for
+  root-only work while preserving an explicit content-hash manifest for formal
+  Section 0 evidence packs.
 
 ## 12. Error and uncertainty model
 

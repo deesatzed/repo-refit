@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://deesatzed.github.io/repo-refit/schemas/repofit/callsite-assurance-contract.schema.json",
+  "title": "RepoFit Call-Site Assurance Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "object_id", "status", "surface_id", "scope",
+    "business_invariants", "external_safety_and_authority",
+    "incumbent_mechanisms", "observations", "unresolved_hypotheses",
+    "evidence", "oracles", "risks", "owner_review", "invalidation_triggers"
+  ],
+  "properties": {
+    "schema_version": {"const": "repofit/v0.1-draft"},
+    "object_id": {"type": "string", "pattern": "^contract:[a-z0-9._:-]+$"},
+    "status": {"type": "string", "enum": ["draft", "reviewed", "frozen", "conflict", "invalidated"]},
+    "surface_id": {"type": "string", "minLength": 1},
+    "scope": {
+      "type": "object", "additionalProperties": false,
+      "required": ["repository_revision", "callsite_reference", "workflow_edge", "evidence_class"],
+      "properties": {
+        "repository_revision": {"type": "string", "minLength": 1},
+        "callsite_reference": {"type": "string", "minLength": 1},
+        "workflow_edge": {"type": ["string", "null"]},
+        "evidence_class": {"type": "string", "enum": ["public", "synthetic", "private", "restricted"]}
+      }
+    },
+    "business_invariants": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/invariant"}},
+    "external_safety_and_authority": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/invariant"}},
+    "incumbent_mechanisms": {"type": "array", "items": {"$ref": "#/$defs/mechanism"}},
+    "observations": {"type": "array", "items": {"$ref": "#/$defs/observation"}},
+    "unresolved_hypotheses": {"type": "array", "items": {"$ref": "#/$defs/hypothesis"}},
+    "evidence": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/evidence"}},
+    "oracles": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/oracle"}},
+    "risks": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/risk"}},
+    "owner_review": {
+      "type": "object", "additionalProperties": false,
+      "required": ["state", "owner_role_id", "second_reviewer_role_id", "reviewed_at", "conflicts"],
+      "properties": {
+        "state": {"type": "string", "enum": ["unreviewed", "agreed", "conflict", "rejected"]},
+        "owner_role_id": {"type": "string"},
+        "second_reviewer_role_id": {"type": "string"},
+        "reviewed_at": {"type": ["string", "null"], "format": "date-time"},
+        "conflicts": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "invalidation_triggers": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/trigger"}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"enum": ["reviewed", "frozen"]}}, "required": ["status"]},
+      "then": {
+        "properties": {
+          "owner_review": {
+            "type": "object",
+            "properties": {"state": {"const": "agreed"}, "reviewed_at": {"type": "string", "format": "date-time"}}
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"status": {"const": "conflict"}}, "required": ["status"]},
+      "then": {"properties": {"owner_review": {"type": "object", "properties": {"state": {"const": "conflict"}, "conflicts": {"type": "array", "minItems": 1}}}}}
+    }
+  ],
+  "$defs": {
+    "invariant": {
+      "type": "object", "additionalProperties": false,
+      "required": ["invariant_id", "statement", "critical", "oracle_ids"],
+      "properties": {
+        "invariant_id": {"type": "string"}, "statement": {"type": "string", "minLength": 1},
+        "critical": {"type": "boolean"}, "oracle_ids": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "mechanism": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mechanism_id", "description", "necessity"],
+      "properties": {
+        "mechanism_id": {"type": "string"}, "description": {"type": "string"},
+        "necessity": {"type": "string", "enum": ["required", "suspected_scar_tissue", "unknown"]}
+      }
+    },
+    "observation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["observation_id", "statement", "source_ref", "confidence"],
+      "properties": {
+        "observation_id": {"type": "string"}, "statement": {"type": "string"},
+        "source_ref": {"type": "string"},
+        "confidence": {"type": "string", "enum": ["confirmed", "partial", "claim_only"]}
+      }
+    },
+    "hypothesis": {
+      "type": "object", "additionalProperties": false,
+      "required": ["hypothesis_id", "statement", "resolution_test"],
+      "properties": {"hypothesis_id": {"type": "string"}, "statement": {"type": "string"}, "resolution_test": {"type": "string"}}
+    },
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["evidence_id", "evidence_class", "source_ref", "content_hash", "state"],
+      "properties": {
+        "evidence_id": {"type": "string"}, "evidence_class": {"type": "string", "enum": ["public", "synthetic", "private", "restricted"]},
+        "source_ref": {"type": "string"}, "content_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "state": {"type": "string", "enum": ["current", "stale", "conflict", "insufficient"]}
+      }
+    },
+    "oracle": {
+      "type": "object", "additionalProperties": false,
+      "required": ["oracle_id", "kind", "procedure", "independent"],
+      "properties": {
+        "oracle_id": {"type": "string"}, "kind": {"type": "string", "enum": ["exact", "schema", "parser", "executable", "metamorphic", "human_rubric", "model_judge"]},
+        "procedure": {"type": "string"}, "independent": {"type": "boolean"}
+      }
+    },
+    "risk": {
+      "type": "object", "additionalProperties": false,
+      "required": ["risk_id", "tier", "failure", "gate"],
+      "properties": {"risk_id": {"type": "string"}, "tier": {"type": "string", "enum": ["critical", "high", "medium", "low"]}, "failure": {"type": "string"}, "gate": {"type": "string"}}
+    },
+    "trigger": {
+      "type": "object", "additionalProperties": false,
+      "required": ["dependency_ref", "change_kind", "minimum_response"],
+      "properties": {"dependency_ref": {"type": "string"}, "change_kind": {"type": "string"}, "minimum_response": {"type": "string", "enum": ["review", "rerun", "rebuild_pack", "invalidate"]}}
+    }
+  }
+}

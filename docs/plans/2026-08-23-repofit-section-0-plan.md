@@ -22,9 +22,9 @@ This plan implements only root `GOAL.md` / Roadmap Section 0. It must not:
 - change Living Node, CAM_CAM, or eMedGen;
 - relabel planning artifacts as a validated method or product.
 
-The root workspace is currently not a Git repository. Skip commit commands and
-write a changed-file manifest instead. If Git is separately initialized later,
-add ordinary reviewed commits without rewriting the evidence history.
+The root workspace is now a Git repository. Use ordinary reviewed Git evidence
+and retain a changed-file plus SHA-256 manifest as an independent integrity
+check without rewriting the evidence history.
 
 ### Task 1: Create the Section 0 research workspace and index
 
@@ -350,8 +350,8 @@ retains final authority.
 
 **Step 3: Write the changed-file manifest**
 
-Because the root is not a Git repository, list every created/modified file and
-its SHA-256 instead of claiming a Git diff.
+List every created/modified Section 0 file and its SHA-256 independently of the
+Git diff.
 
 **Step 4: Run full portable verification**
 

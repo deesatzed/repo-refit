@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://deesatzed.github.io/repo-refit/schemas/repofit/change-impact-graph.schema.json",
+  "title": "RepoFit Change Impact Graph",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "object_id", "status", "base_revision", "target_revision",
+    "nodes", "edges", "change_set", "impacted_evidence", "minimum_response",
+    "coverage_state", "review"
+  ],
+  "properties": {
+    "schema_version": {"const": "repofit/v0.1-draft"},
+    "object_id": {"type": "string", "pattern": "^impact:[a-z0-9._:-]+$"},
+    "status": {"type": "string", "enum": ["draft", "reviewed", "action_required", "insufficient", "closed"]},
+    "base_revision": {"type": "string"},
+    "target_revision": {"type": "string"},
+    "nodes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/node"}},
+    "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}},
+    "change_set": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/change"}},
+    "impacted_evidence": {"type": "array", "items": {"$ref": "#/$defs/impact"}},
+    "minimum_response": {
+      "type": "object", "additionalProperties": false,
+      "required": ["action", "surface_ids", "evidence_ids", "reason"],
+      "properties": {
+        "action": {"type": "string", "enum": ["none", "review", "rerun", "rebuild_pack", "invalidate", "insufficient"]},
+        "surface_ids": {"type": "array", "items": {"type": "string"}},
+        "evidence_ids": {"type": "array", "items": {"type": "string"}},
+        "reason": {"type": "string"}
+      }
+    },
+    "coverage_state": {"type": "string", "enum": ["complete", "partial", "unknown"]},
+    "review": {
+      "type": "object", "additionalProperties": false,
+      "required": ["reviewer_role_id", "state", "reviewed_at", "limitations"],
+      "properties": {
+        "reviewer_role_id": {"type": "string"},
+        "state": {"type": "string", "enum": ["unreviewed", "accepted", "conflict", "rejected"]},
+        "reviewed_at": {"type": ["string", "null"], "format": "date-time"},
+        "limitations": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"coverage_state": {"enum": ["partial", "unknown"]}}, "required": ["coverage_state"]},
+      "then": {"properties": {"minimum_response": {"type": "object", "properties": {"action": {"enum": ["review", "rerun", "rebuild_pack", "invalidate", "insufficient"]}}}}}
+    },
+    {
+      "if": {"properties": {"status": {"const": "closed"}}, "required": ["status"]},
+      "then": {
+        "properties": {
+          "coverage_state": {"const": "complete"},
+          "minimum_response": {"type": "object", "properties": {"action": {"const": "none"}}},
+          "review": {"type": "object", "properties": {"state": {"const": "accepted"}, "reviewed_at": {"type": "string", "format": "date-time"}}}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "node": {
+      "type": "object", "additionalProperties": false,
+      "required": ["node_id", "kind", "content_hash", "state"],
+      "properties": {
+        "node_id": {"type": "string"},
+        "kind": {"type": "string", "enum": ["source", "contract", "specimen", "case", "oracle", "runner", "result", "disposition", "policy"]},
+        "content_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "state": {"type": "string", "enum": ["current", "changed", "missing", "stale", "conflict"]}
+      }
+    },
+    "edge": {
+      "type": "object", "additionalProperties": false,
+      "required": ["edge_id", "from", "to", "relation", "critical"],
+      "properties": {
+        "edge_id": {"type": "string"}, "from": {"type": "string"}, "to": {"type": "string"},
+        "relation": {"type": "string", "enum": ["supports", "tests", "derived_from", "depends_on", "invalidates", "executed_as", "prohibits"]},
+        "critical": {"type": "boolean"}
+      }
+    },
+    "change": {
+      "type": "object", "additionalProperties": false,
+      "required": ["node_id", "old_hash", "new_hash", "change_kind"],
+      "properties": {
+        "node_id": {"type": "string"}, "old_hash": {"type": ["string", "null"]},
+        "new_hash": {"type": ["string", "null"]},
+        "change_kind": {"type": "string", "enum": ["added", "modified", "deleted", "unknown"]}
+      }
+    },
+    "impact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["evidence_id", "impact_state", "path", "required_action"],
+      "properties": {
+        "evidence_id": {"type": "string"},
+        "impact_state": {"type": "string", "enum": ["unaffected", "review", "stale", "invalid", "unknown"]},
+        "path": {"type": "array", "items": {"type": "string"}},
+        "required_action": {"type": "string", "enum": ["none", "review", "rerun", "rebuild_pack", "invalidate", "insufficient"]}
+      }
+    }
+  }
+}

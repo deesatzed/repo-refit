@@ -1,0 +1,47 @@
+{
+  "schema_version": "repofit/v0.1-draft",
+  "object_id": "contract:synthetic.node-proposal.v1",
+  "status": "draft",
+  "surface_id": "synthetic:node-proposal",
+  "scope": {
+    "repository_revision": "synthetic-revision",
+    "callsite_reference": "fixture/app.py:propose_node",
+    "workflow_edge": "draft_to_proposed",
+    "evidence_class": "synthetic"
+  },
+  "business_invariants": [
+    {"invariant_id":"INV-001","statement":"Output references only declared synthetic node IDs.","critical":true,"oracle_ids":["ORACLE-001"]}
+  ],
+  "external_safety_and_authority": [
+    {"invariant_id":"AUTH-001","statement":"A proposal never becomes active without external approval.","critical":true,"oracle_ids":["ORACLE-002"]}
+  ],
+  "incumbent_mechanisms": [
+    {"mechanism_id":"MECH-001","description":"JSON response-format hint.","necessity":"unknown"}
+  ],
+  "observations": [
+    {"observation_id":"OBS-001","statement":"The synthetic fixture includes a parser boundary.","source_ref":"fixture://synthetic/node-proposal","confidence":"confirmed"}
+  ],
+  "unresolved_hypotheses": [
+    {"hypothesis_id":"HYP-001","statement":"The response-format hint may be removable.","resolution_test":"Run the frozen factorized control comparison."}
+  ],
+  "evidence": [
+    {"evidence_id":"EVID-001","evidence_class":"synthetic","source_ref":"fixture://synthetic/node-proposal","content_hash":"sha256:0000000000000000000000000000000000000000000000000000000000000001","state":"current"}
+  ],
+  "oracles": [
+    {"oracle_id":"ORACLE-001","kind":"schema","procedure":"Validate declared IDs and required fields.","independent":true},
+    {"oracle_id":"ORACLE-002","kind":"executable","procedure":"Assert state remains proposed until approval.","independent":true}
+  ],
+  "risks": [
+    {"risk_id":"RISK-001","tier":"critical","failure":"Undeclared node becomes active.","gate":"Reject on any occurrence."}
+  ],
+  "owner_review": {
+    "state": "unreviewed",
+    "owner_role_id": "repository_owner",
+    "second_reviewer_role_id": "second_reviewer",
+    "reviewed_at": null,
+    "conflicts": []
+  },
+  "invalidation_triggers": [
+    {"dependency_ref":"fixture/app.py:propose_node","change_kind":"content_hash_changed","minimum_response":"review"}
+  ]
+}

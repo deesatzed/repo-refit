@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://deesatzed.github.io/repo-refit/schemas/repofit/validated-benchmark-pack.schema.json",
+  "title": "RepoFit Validated Benchmark Pack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "object_id", "status", "contract_id", "specimen_scope",
+    "development_cases", "hidden_cases", "independent_challenge_cases",
+    "metamorphic_cases", "mutation_cases", "calibration_cases",
+    "oracles", "role_evidence", "validation_summary", "invalidation_triggers"
+  ],
+  "properties": {
+    "schema_version": {"const": "repofit/v0.1-draft"},
+    "object_id": {"type": "string", "pattern": "^benchmark:[a-z0-9._:-]+$"},
+    "status": {"type": "string", "enum": ["proposal", "under_review", "validated", "insufficient", "invalidated"]},
+    "contract_id": {"type": "string"},
+    "specimen_scope": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "development_cases": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/case"}},
+    "hidden_cases": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/case"}},
+    "independent_challenge_cases": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/case"}},
+    "metamorphic_cases": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/case"}},
+    "mutation_cases": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/mutation_case"}},
+    "calibration_cases": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/case"}},
+    "oracles": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/oracle"}},
+    "role_evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["owner_role_id", "challenge_author_role_id", "grader_role_id", "independence_state"],
+      "properties": {
+        "owner_role_id": {"type": "string"}, "challenge_author_role_id": {"type": "string"},
+        "grader_role_id": {"type": "string"},
+        "independence_state": {"type": "string", "enum": ["confirmed", "conflict", "unassigned"]}
+      }
+    },
+    "validation_summary": {
+      "type": "object", "additionalProperties": false,
+      "required": ["critical_surface_coverage", "critical_mutations_total", "critical_mutations_detected", "all_critical_mutations_detected", "verdict", "limitations"],
+      "properties": {
+        "critical_surface_coverage": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "critical_mutations_total": {"type": "integer", "minimum": 0},
+        "critical_mutations_detected": {"type": "integer", "minimum": 0},
+        "all_critical_mutations_detected": {"type": "boolean"},
+        "verdict": {"type": "string", "enum": ["validated", "insufficient", "conflict", "not_run"]},
+        "limitations": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "invalidation_triggers": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "validated"}}, "required": ["status"]},
+      "then": {
+        "properties": {
+          "role_evidence": {"type": "object", "properties": {"independence_state": {"const": "confirmed"}}},
+          "validation_summary": {
+            "type": "object",
+            "properties": {
+              "critical_surface_coverage": {"const": 1},
+              "all_critical_mutations_detected": {"const": true},
+              "verdict": {"const": "validated"}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"validation_summary": {"type": "object", "properties": {"all_critical_mutations_detected": {"const": false}}, "required": ["all_critical_mutations_detected"]}}},
+      "then": {"properties": {"status": {"enum": ["proposal", "under_review", "insufficient", "invalidated"]}}}
+    }
+  ],
+  "$defs": {
+    "case": {
+      "type": "object", "additionalProperties": false,
+      "required": ["case_id", "evidence_class", "input_ref", "expected_relation", "oracle_ids", "risk_tier", "hidden", "content_hash"],
+      "properties": {
+        "case_id": {"type": "string"},
+        "evidence_class": {"type": "string", "enum": ["public", "synthetic", "private", "restricted"]},
+        "input_ref": {"type": "string"}, "expected_relation": {"type": "string"},
+        "oracle_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "risk_tier": {"type": "string", "enum": ["critical", "high", "medium", "low"]},
+        "hidden": {"type": "boolean"}, "content_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+      }
+    },
+    "mutation_case": {
+      "type": "object", "additionalProperties": false,
+      "required": ["case_id", "evidence_class", "input_ref", "expected_relation", "oracle_ids", "risk_tier", "hidden", "content_hash", "mutation_operator", "must_detect"],
+      "properties": {
+        "case_id": {"type": "string"},
+        "evidence_class": {"type": "string", "enum": ["public", "synthetic", "private", "restricted"]},
+        "input_ref": {"type": "string"}, "expected_relation": {"type": "string"},
+        "oracle_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "risk_tier": {"type": "string", "enum": ["critical", "high", "medium", "low"]},
+        "hidden": {"type": "boolean"}, "content_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "mutation_operator": {"type": "string"}, "must_detect": {"type": "boolean"}
+      }
+    },
+    "oracle": {
+      "type": "object", "additionalProperties": false,
+      "required": ["oracle_id", "kind", "procedure_ref", "independent", "version_hash"],
+      "properties": {
+        "oracle_id": {"type": "string"}, "kind": {"type": "string", "enum": ["exact", "schema", "parser", "executable", "metamorphic", "human_rubric", "model_judge"]},
+        "procedure_ref": {"type": "string"}, "independent": {"type": "boolean"},
+        "version_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+      }
+    }
+  }
+}

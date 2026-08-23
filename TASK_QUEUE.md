@@ -1,25 +1,29 @@
 # Task Queue
 
-Status: RepoFit Section 0 is the only active section. Later sections and the
-Model Lab backlog are non-authorizing.
+Status: RepoFit Section 0 is terminally blocked and remains the only
+authoritative section. Later sections and the Model Lab backlog are
+non-authorizing.
 
-## Active — Section 0 research readiness
+## Blocked — Section 0 research readiness
 
-1. [ ] S0-001: Create the research index and Section 0 artifact workspace.
-2. [ ] S0-002: Define the unmet-need and public incident evidence protocol and
+1. [x] S0-001: Create the research index and Section 0 artifact workspace.
+2. [x] S0-002: Define the unmet-need and public incident evidence protocol and
    its deterministic record schema.
-3. [ ] S0-003: Complete the stratified read-only portfolio census with explicit
+3. [x] S0-003: Complete the stratified read-only portfolio census with explicit
    sampling limits.
-4. [ ] S0-004: Freeze the data classification/export policy and role-separation
+4. [x] S0-004: Freeze the data classification/export policy and role-separation
    registry.
-5. [ ] S0-005: Select canonical boundaries, write ADR-001, and draft the five
+5. [x] S0-005: Select canonical boundaries, write ADR-001, and draft the five
    core JSON Schemas.
-6. [ ] S0-006: Freeze the Living Node pre-registration, baseline matrix, and
+6. [x] S0-006: Freeze the Living Node pre-registration, baseline matrix, and
    existing-runner representation spike without selecting a candidate model.
 7. [ ] S0-007: Run and adjudicate an independent bounded readiness audit; write
-   the changed-file hash manifest.
-8. [ ] S0-008: Run all proof commands, issue exactly one Section 0 verdict, and
-   synchronize the truth files.
+   the changed-file hash manifest. **Blocked:** three bounded reviewer attempts
+   produced no substantive review. The failed attempts, Codex self-audit, and
+   manifest are preserved, but the independence gate is not satisfied.
+8. [x] S0-008: Run all proof commands, issue exactly one Section 0 verdict, and
+   synchronize the truth files. The terminal decision does not promote a
+   successor.
 
 Detailed steps: `docs/plans/2026-08-23-repofit-section-0-plan.md`.
 

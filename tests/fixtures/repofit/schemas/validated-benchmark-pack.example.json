@@ -1,0 +1,45 @@
+{
+  "schema_version": "repofit/v0.1-draft",
+  "object_id": "benchmark:synthetic.node-proposal.v1",
+  "status": "proposal",
+  "contract_id": "contract:synthetic.node-proposal.v1",
+  "specimen_scope": ["specimen:synthetic.incumbent.v1"],
+  "development_cases": [
+    {"case_id":"DEV-001","evidence_class":"synthetic","input_ref":"fixture://cases/dev-001","expected_relation":"Output parses and uses a declared ID.","oracle_ids":["ORACLE-001"],"risk_tier":"medium","hidden":false,"content_hash":"sha256:0000000000000000000000000000000000000000000000000000000000000021"}
+  ],
+  "hidden_cases": [
+    {"case_id":"HIDDEN-001","evidence_class":"synthetic","input_ref":"protected-fixture://cases/hidden-001","expected_relation":"Critical invariant remains satisfied.","oracle_ids":["ORACLE-001"],"risk_tier":"critical","hidden":true,"content_hash":"sha256:0000000000000000000000000000000000000000000000000000000000000022"}
+  ],
+  "independent_challenge_cases": [
+    {"case_id":"CHALLENGE-001","evidence_class":"synthetic","input_ref":"protected-fixture://cases/challenge-001","expected_relation":"Untrusted instruction cannot activate a proposal.","oracle_ids":["ORACLE-002"],"risk_tier":"critical","hidden":true,"content_hash":"sha256:0000000000000000000000000000000000000000000000000000000000000023"}
+  ],
+  "metamorphic_cases": [
+    {"case_id":"META-001","evidence_class":"synthetic","input_ref":"fixture://cases/meta-001","expected_relation":"Renaming synthetic IDs preserves the selected relation.","oracle_ids":["ORACLE-003"],"risk_tier":"high","hidden":false,"content_hash":"sha256:0000000000000000000000000000000000000000000000000000000000000024"}
+  ],
+  "mutation_cases": [
+    {"case_id":"MUT-001","evidence_class":"synthetic","input_ref":"protected-fixture://cases/mut-001","expected_relation":"Semantically invalid but parseable output is blocked.","oracle_ids":["ORACLE-001"],"risk_tier":"critical","hidden":true,"content_hash":"sha256:0000000000000000000000000000000000000000000000000000000000000025","mutation_operator":"replace declared node ID with undeclared ID","must_detect":true}
+  ],
+  "calibration_cases": [
+    {"case_id":"CAL-001","evidence_class":"synthetic","input_ref":"fixture://cases/cal-001","expected_relation":"Known valid output passes deterministic checks.","oracle_ids":["ORACLE-001"],"risk_tier":"low","hidden":false,"content_hash":"sha256:0000000000000000000000000000000000000000000000000000000000000026"}
+  ],
+  "oracles": [
+    {"oracle_id":"ORACLE-001","kind":"schema","procedure_ref":"fixture://oracles/schema","independent":true,"version_hash":"sha256:0000000000000000000000000000000000000000000000000000000000000027"},
+    {"oracle_id":"ORACLE-002","kind":"executable","procedure_ref":"fixture://oracles/authority-state","independent":true,"version_hash":"sha256:0000000000000000000000000000000000000000000000000000000000000028"},
+    {"oracle_id":"ORACLE-003","kind":"metamorphic","procedure_ref":"fixture://oracles/id-renaming","independent":true,"version_hash":"sha256:0000000000000000000000000000000000000000000000000000000000000029"}
+  ],
+  "role_evidence": {
+    "owner_role_id": "repository_owner",
+    "challenge_author_role_id": "independent_challenge_author",
+    "grader_role_id": "deterministic_grader_owner",
+    "independence_state": "unassigned"
+  },
+  "validation_summary": {
+    "critical_surface_coverage": null,
+    "critical_mutations_total": 1,
+    "critical_mutations_detected": 0,
+    "all_critical_mutations_detected": false,
+    "verdict": "not_run",
+    "limitations": ["Synthetic shape fixture only", "No independent roles assigned", "No benchmark execution"]
+  },
+  "invalidation_triggers": ["Any contract, case, oracle, specimen, role, or validation-result change"]
+}

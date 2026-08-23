@@ -1,0 +1,41 @@
+{
+  "schema_version": "repofit/v0.1-draft",
+  "object_id": "specimen:synthetic.incumbent.v1",
+  "status": "insufficient",
+  "identity_class": "insufficient",
+  "repository_state": {"component_id":"repo:synthetic","version":"synthetic-revision","content_hash":"sha256:0000000000000000000000000000000000000000000000000000000000000010","evidence_state":"content_bound"},
+  "model_artifact": {
+    "requested_identity": "synthetic/incumbent",
+    "resolved_identity": null,
+    "provider": "fixture",
+    "revision": null,
+    "artifact_hashes": [],
+    "gated": false,
+    "remote_code": "not_required"
+  },
+  "tokenizer": {"component_id":"tokenizer:synthetic","version":null,"content_hash":null,"evidence_state":"unknown"},
+  "chat_template": {"component_id":"template:synthetic","version":"1","content_hash":"sha256:0000000000000000000000000000000000000000000000000000000000000011","evidence_state":"content_bound"},
+  "conversion_quantization": {
+    "converted": false,
+    "source_specimen_id": null,
+    "converter": {"component_id":"converter:none","version":null,"content_hash":null,"evidence_state":"reported"},
+    "quantization": null,
+    "output_hashes": []
+  },
+  "runtime": {"component_id":"runtime:fixture","version":"1","content_hash":"sha256:0000000000000000000000000000000000000000000000000000000000000012","evidence_state":"content_bound"},
+  "generation": {"settings":{"temperature":0,"max_tokens":64},"seed_policy":"fixed fixture seed","context_limit":1024},
+  "prompts": [{"component_id":"prompt:synthetic","version":"1","content_hash":"sha256:0000000000000000000000000000000000000000000000000000000000000013","evidence_state":"content_bound"}],
+  "tools": [],
+  "validators": [{"component_id":"validator:synthetic-schema","version":"1","content_hash":"sha256:0000000000000000000000000000000000000000000000000000000000000014","evidence_state":"content_bound"}],
+  "guardrails": [{"component_id":"guardrail:synthetic-format","version":"1","content_hash":"sha256:0000000000000000000000000000000000000000000000000000000000000015","evidence_state":"content_bound"}],
+  "sandbox_approvals": {
+    "sandbox_policy": "no process execution",
+    "network_policy": "offline",
+    "credential_policy": "no credentials",
+    "approval_policy": "synthetic fixture only",
+    "side_effect_policy": "none"
+  },
+  "hardware": {"class":"portable fixture","os":"unspecified","accelerator":null,"memory_bytes":null,"evidence_state":"unknown"},
+  "unresolved_fields": ["resolved model identity", "artifact revision", "tokenizer content", "hardware"],
+  "invalidation_triggers": ["Any repository, prompt, validator, guardrail, runtime, model, tokenizer, generation, or hardware change"]
+}

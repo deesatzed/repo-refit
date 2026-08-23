@@ -1,0 +1,35 @@
+{
+  "schema_version": "repofit/v0.1-draft",
+  "object_id": "impact:synthetic.node-proposal.v1",
+  "status": "action_required",
+  "base_revision": "synthetic-base",
+  "target_revision": "synthetic-target",
+  "nodes": [
+    {"node_id":"source:prompt","kind":"source","content_hash":"sha256:0000000000000000000000000000000000000000000000000000000000000041","state":"changed"},
+    {"node_id":"contract:synthetic.node-proposal.v1","kind":"contract","content_hash":"sha256:0000000000000000000000000000000000000000000000000000000000000042","state":"current"},
+    {"node_id":"evidence:synthetic.node-proposal.v1","kind":"result","content_hash":"sha256:0000000000000000000000000000000000000000000000000000000000000043","state":"stale"}
+  ],
+  "edges": [
+    {"edge_id":"EDGE-001","from":"contract:synthetic.node-proposal.v1","to":"source:prompt","relation":"depends_on","critical":true},
+    {"edge_id":"EDGE-002","from":"evidence:synthetic.node-proposal.v1","to":"contract:synthetic.node-proposal.v1","relation":"derived_from","critical":true}
+  ],
+  "change_set": [
+    {"node_id":"source:prompt","old_hash":"sha256:0000000000000000000000000000000000000000000000000000000000000040","new_hash":"sha256:0000000000000000000000000000000000000000000000000000000000000041","change_kind":"modified"}
+  ],
+  "impacted_evidence": [
+    {"evidence_id":"evidence:synthetic.node-proposal.v1","impact_state":"stale","path":["source:prompt","contract:synthetic.node-proposal.v1","evidence:synthetic.node-proposal.v1"],"required_action":"rerun"}
+  ],
+  "minimum_response": {
+    "action": "rerun",
+    "surface_ids": ["synthetic:node-proposal"],
+    "evidence_ids": ["evidence:synthetic.node-proposal.v1"],
+    "reason": "A critical prompt dependency changed."
+  },
+  "coverage_state": "partial",
+  "review": {
+    "reviewer_role_id": "second_reviewer",
+    "state": "unreviewed",
+    "reviewed_at": null,
+    "limitations": ["Synthetic fixture", "Dependency closure is not independently validated"]
+  }
+}

@@ -147,8 +147,9 @@
   `docs/archive/GOAL_MODEL_LAB_2026-08-23.md` and keep its unfinished grading,
   orchestration, reporting, comparison, and normal-Metal-host acceptance tasks
   in a deferred substrate backlog.
-- Because the workspace root is not a Git repository, Section 0 uses an explicit
-  changed-file list and SHA-256 manifest instead of claiming Git history.
+- The workspace root became a Git repository during the approved publication
+  work. Section 0 still uses an explicit changed-file list and SHA-256 manifest
+  as evidence-integrity proof independent of Git history.
 - This documentation approval does not itself execute Section 0 or authorize
   paid inference, private data, nested-repository edits, publishing, or
   deployment.
@@ -172,3 +173,25 @@
 - Use an editorial technical visual system with CSS geometry, local system
   fonts, accessible semantic HTML, keyboard-operable navigation, and reduced
   motion. No generated or stock image is necessary for the first release.
+
+## RepoFit Section 0 terminal decision — 2026-08-23
+
+- Accept the SOTAppR-selected direction only as a research architecture: a
+  human-reviewed append-only assurance ledger with deterministic projections.
+  No append/replay service, compiler, runner, model admission path, or product
+  nervous system is implemented in Section 0.
+- Accept fail-closed JSON Schema cross-field guards after adversarial review
+  demonstrated that independent field schemas allowed contradictory promotion
+  states. Preserve the negative mutation pack as required evidence.
+- Treat Ajv as an audit-time second validator available in the environment, not
+  a new runtime dependency. Portable `pytest` remains the repository gate.
+- Record the terminal Section 0 decision as blocked. Three bounded independent
+  review attempts produced no substantive report, all nine pilot roles are
+  unassigned, and independent owner/operator need evidence is absent.
+- Do not substitute Codex self-review for the missing independent review, do not
+  invent role assignees, and do not select a candidate or begin a model run to
+  manufacture progress.
+- Keep the root goal as sole authority and leave every successor goal
+  non-authorizing. Recovery requires a substantive bounded independent review,
+  non-conflicting authorized roles, and consented independent need evidence,
+  followed by a fresh Section 0 verification.

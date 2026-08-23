@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://deesatzed.github.io/repo-refit/schemas/section-0/needs-evidence.schema.json",
+  "title": "RepoFit Section 0 Need Evidence Record",
+  "description": "One source-bounded observation about AI dependency change need; it is not a product-demand claim.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evidence_id",
+    "evidence_class",
+    "source_reference",
+    "observed_at",
+    "need_category",
+    "incident_summary",
+    "affected_role",
+    "decision_or_cost_consequence",
+    "current_workaround",
+    "data_boundary",
+    "confidence",
+    "disconfirming"
+  ],
+  "properties": {
+    "evidence_id": {"type": "string", "pattern": "^NEED-[0-9]{3}$"},
+    "evidence_class": {
+      "type": "string",
+      "enum": ["local_repo", "public_primary", "interview", "market_claim"]
+    },
+    "source_reference": {"type": "string", "minLength": 1, "maxLength": 2048},
+    "source_date": {"type": ["string", "null"], "format": "date"},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "need_category": {"type": "string", "minLength": 1},
+    "incident_summary": {"type": "string", "minLength": 1, "maxLength": 4096},
+    "affected_role": {"type": "string", "minLength": 1},
+    "decision_or_cost_consequence": {"type": "string", "minLength": 1, "maxLength": 4096},
+    "current_workaround": {"type": "string", "minLength": 1, "maxLength": 4096},
+    "data_boundary": {"type": "string", "minLength": 1, "maxLength": 4096},
+    "confidence": {
+      "type": "string",
+      "enum": ["confirmed", "partial", "claim_only"]
+    },
+    "disconfirming": {"type": "boolean"},
+    "frequency": {"type": ["string", "null"]},
+    "severity": {"type": ["string", "null"]},
+    "person_time_hours": {"type": ["number", "null"], "minimum": 0},
+    "elapsed_time_hours": {"type": ["number", "null"], "minimum": 0},
+    "decision_authority": {"type": ["string", "null"]},
+    "budget_owner": {"type": ["string", "null"]},
+    "willingness_to_pay": {"type": ["string", "null"]},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}

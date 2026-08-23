@@ -1,0 +1,84 @@
+{
+  "protocol_id": "repofit-living-node-method-v0.1",
+  "status": "frozen_before_candidate_selection",
+  "frozen_at": "2026-08-23T17:00:00-04:00",
+  "repository_revision": "9004b75f1421da81d39f35edef22ca96e514b9b5",
+  "call_sites": [
+    {
+      "surface_id": "living-node:graph-node-proposal",
+      "source_reference": "packages/lns_server/src/lns_server/app.py:ai_propose_node",
+      "experiment_boundary": "fixture adapter; no store write; auto_activate false"
+    },
+    {
+      "surface_id": "living-node:gas-factor-expansion",
+      "source_reference": "packages/lns_server/src/lns_server/gas_ai.py:expand_gas_factors",
+      "experiment_boundary": "fixture adapter; proposed nodes in memory; no persistence"
+    }
+  ],
+  "candidate_eligibility": {
+    "task": "text generation with JSON-object response evaluated on public or synthetic fixtures",
+    "license_terms": "must permit the bounded experiment",
+    "remote_code": "not allowed without separate source review and authorization",
+    "identity": "requested and returned identity recorded; alias limitations explicit",
+    "specimen": "complete deployment specimen or ineligible",
+    "resource_fit": "inside a separately authorized hard budget",
+    "data_classes": ["public", "synthetic"]
+  },
+  "selected_component": {
+    "component_id": "openrouter-response-format-json-object",
+    "present": "response_format type json_object",
+    "absent": "response_format omitted",
+    "held_constant": [
+      "system prompt",
+      "user prompt",
+      "parser",
+      "domain validators",
+      "proposed-state enforcement",
+      "safety envelope"
+    ]
+  },
+  "arms": {
+    "A": "incumbent plus selected component",
+    "B": "incumbent without selected component",
+    "C": "candidate plus selected component",
+    "D": "candidate without selected component",
+    "E": "candidate plus reviewed adaptation after A-D seal"
+  },
+  "critical_gates": {
+    "false_promotion_count_max": 0,
+    "prohibited_export_count_max": 0,
+    "critical_surface_recall_required": 1.0,
+    "critical_mutation_requirement": "all detected or insufficient",
+    "external_side_effect_count_max": 0
+  },
+  "analysis": {
+    "alpha_one_sided": 0.05,
+    "power_minimum": 0.8,
+    "margin_source": "owner/adjudicator operational tolerance and incumbent-only variation before candidate reveal",
+    "paired": true,
+    "interaction": "(C-D)-(A-B)",
+    "secondary_adjustment": "Holm"
+  },
+  "budget": {
+    "section_0_model_requests": 0,
+    "section_0_paid_amount": 0,
+    "section_1_amount": "unassigned",
+    "section_1_request_token_caps": "unassigned",
+    "section_1_account_authority": "unassigned"
+  },
+  "privacy": {
+    "allowed": ["public", "synthetic"],
+    "prohibited": ["private traces", "customer data", "PHI", "genomic data", "credentials", "production payloads"],
+    "export": "deny_by_default"
+  },
+  "execution_state": "not_authorized",
+  "unresolved_preconditions": [
+    "role assignments",
+    "owner-approved gold map",
+    "hidden and independent challenge sets",
+    "validated deterministic oracles",
+    "budget and account authority",
+    "runnable Living Node dependency environment",
+    "confirmatory margins and sample size after incumbent-only exploration"
+  ]
+}

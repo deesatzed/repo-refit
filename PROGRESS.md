@@ -32,11 +32,12 @@
   returned `rhombus18/rhododendron-professor` at revision
   `ec41cd97bf65cc74427f46ecc54a4c5c8612a213`.
 
-## Current batch
+## Historical Model Lab checkpoint
 
 - Tasks 1–6 are complete. Task 7 (grading) is next.
-- This workspace is not a Git repository, so planned commit steps were not
-  executed.
+- At that checkpoint the workspace was not a Git repository, so its planned
+  commit steps were not executed. The root later became a Git repository during
+  approved publication work.
 
 ## Portfolio reconnaissance
 
@@ -235,3 +236,117 @@
 - Public deployment is verified at `https://deesatzed.github.io/repo-refit/`:
   the page, `styles.css`, and `script.js` each returned HTTP 200, and the served
   HTML contained the RepoFit title, primary headline, and Section 0 status.
+
+## RepoFit SOTAppR reactor — Phases 0–2
+
+- Invoked the SOTAppR architecture reactor against RepoFit and saved the
+  auditable Phase 0 and Phase 1 artifacts at
+  `docs/research/2026-08-23-repofit-sotappr-reactor.md`.
+- Phase 0 reframed the root product as a defensible AI-dependency change
+  decision, not a compiler, scanner, runner, or model leaderboard.
+- Phase 1 defines the organism and proposed quadruple contracts for the
+  application plus nine features: surface intake, assurance contracts,
+  specimen identity, benchmark validation, factorized experiments, evidence
+  and dispositions, change impact, HF/MLX candidate intake, and governance.
+- The contracts preserve zero false promotion, zero prohibited export, full
+  critical-surface recall, critical-mutation detection-or-insufficient, and
+  human disposition authority as non-tradeable gates.
+- The user confirmed the Phase 1 organism contract on 2026-08-23, freezing the
+  call-site decision unit, two-call-site method proof, critical gates, human
+  disposition, and conditional 20% compiler-economics threshold.
+- Phase 2 compared four genuinely distinct architectures: schema-first
+  compiler, radical append-only evidence ledger, runner-native plugins, and
+  human-first dossier protocol. The selected path merges the top two within the
+  required two-point band into a human-reviewed append-only assurance ledger.
+- Phase 2 records 16 recomputed architecture contract sections, a 100-point
+  complexity budget with no component above 15, ten ADRs, a dependency
+  tribunal, and current positioning against ModelPort, PromptPex, Inspect AI,
+  and Promptfoo.
+- Corrected current project-truth language that still described the root as
+  non-Git. The Section 0 SHA-256 manifest remains required as evidence-integrity
+  proof independent of Git history.
+- No product code, model call, paid inference, private data access, nested-repo
+  edit, deployment, or successor-goal promotion occurred. Phase 3 is limited to
+  artifacts authorized by the active Section 0 goal.
+
+## RepoFit Section 0 execution — S0-001 through S0-003
+
+- Created the Section 0 research index and integrity-artifact workspace. The
+  initial required-file probe failed before creation and the governing-source
+  and verdict checks then passed.
+- Froze the unmet-need/public-incident protocol and deterministic evidence
+  schema. The first ledger contains six separately labeled public-primary and
+  market-claim records, including disconfirming evidence from adjacent tools;
+  it contains no interviews, buyer proof, private payloads, or measured RepoFit
+  outcomes.
+- Completed an exhaustive metadata-only census of the root plus seven nested Git
+  repositories. All nested repositories were clean and remained unmodified.
+  The frozen workspace contains only eight Git roots, so the planned minimum of
+  ten has a visible shortfall of two rather than an invented sample expansion.
+- Added portable tests for the need-evidence and portfolio-census structures.
+  The focused tests first failed on the missing artifacts and then passed:
+  `4 passed in 0.00s`. JSON parsing of the canonical census also passed.
+- Work is isolated on branch `codex/sotappr-section-0`; no commit, push, model
+  call, dependency install, MLX import, or successor-goal promotion occurred.
+
+## RepoFit Section 0 execution — S0-004 through S0-006
+
+- Froze a deny-by-default data policy covering public, synthetic, internal,
+  private, sensitive, restricted, prohibited, derived, and exportable states;
+  Section 0 retention for private/sensitive/restricted/prohibited payloads is
+  zero. PHI, genomic data, secrets, customer data, and private traces remain
+  prohibited.
+- Created the nine-role pilot registry with every assignee honestly
+  `unassigned`, explicit incompatibilities, and unresolved independence/export
+  conflicts. No person or model identity was invented.
+- Accepted ADR-001: JSON Schema Draft 2020-12 is the canonical interchange
+  boundary; Section 0 adds no Pydantic/runtime model dependency. Drafted the
+  five required schemas and one synthetic example each.
+- Portable schema tests first failed on absent schemas/fixtures and then passed.
+  An independent local Ajv 8.20.0 Draft-2020 validator compiled all five schemas
+  and accepted all five synthetic fixtures. Its first strict-mode invocation
+  rejected JSON Schema union types as an Ajv configuration constraint; rerunning
+  with documented `allowUnionTypes` succeeded without changing the schemas.
+- Froze the two-call-site Living Node method design before candidate selection.
+  The selected model-facing component is the OpenRouter JSON `response_format`
+  request; prompts, parsing, validation, authority, and side-effect controls
+  remain fixed. Section 0 model/paid budget remains zero.
+- Completed a documentation-only runner spike. Inspect AI is the leading
+  conditional representation, Promptfoo the secondary matrix/export path, and
+  Pydantic Evals a code-first option; exact specimen, roles, privacy authority,
+  and disposition remain outside every runner through an explicit loss map.
+- Focused policy, schema, and pre-registration tests are green. Full portable
+  verification after the batch: `51 passed in 0.56s`; `git diff --check` passed.
+  No inference, runner installation, private data, nested-repo edit, or product
+  code occurred.
+
+## RepoFit Section 0 terminal audit and SOTAppR Phases 3–8 — 2026-08-23
+
+- Ran three bounded read-only Claude Code readiness-review attempts after a
+  successful no-tools health check. The first two ended with `Execution error`;
+  the third exited at the six-turn maximum. None produced review content or
+  edits, so no Codex self-review was relabeled as independent evidence.
+- The Codex audit found and repaired fail-open schema transitions. All five core
+  schemas now encode cross-field state guards; strict Ajv Draft 2020-12
+  compilation succeeds, all five synthetic fixtures validate, and 11 negative
+  cases reject missing fields, additional fields, contradictory promotion,
+  absolute/traversal paths, and oversized public narratives.
+- Removed an unnecessary absolute workspace path from the public census, added
+  bounded relative-path and public-narrative rules, and added timezone checks
+  for current public evidence records.
+- Completed SOTAppR Phases 3–8 against the authorized research package. The
+  implementation checkpoint explicitly does not claim product code; the vibe
+  autopsy remediated every artifact/labeling defect it found; adversarial,
+  future-proofing, and governance artifacts preserve runtime and evidence gaps.
+- Current need evidence remains public-only, the portfolio census remains eight
+  repositories against a target of ten, every pilot role remains `unassigned`,
+  and no model/runner/MLX/paid/private/production execution occurred.
+- Issued the sole terminal verdict in
+  `artifacts/repofit/section-0/VERDICT.md`. The root goal remains authoritative
+  and blocked; no successor goal is promoted.
+- Full portable verification with terminal verdict and manifest checks:
+  `59 passed in 0.67s`.
+- At final package verification, work remained isolated on branch
+  `codex/sotappr-section-0` and no commit or push had been performed. The user
+  subsequently selected the explicit branch-publication/PR option; Git history
+  and the pull request are authoritative for that publication outcome.

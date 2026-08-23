@@ -1,0 +1,25 @@
+{
+  "registry_id": "repofit-living-node-section-0-roles-v1",
+  "status": "pre_registration",
+  "frozen_at": "2026-08-23T16:00:00-04:00",
+  "scope": [
+    "living-node:graph-node-proposal",
+    "living-node:gas-factor-expansion"
+  ],
+  "roles": [
+    {"role_id":"repository_owner","title":"Repository owner","assignee":"unassigned","incompatible_roles":["independent_challenge_author"],"required_before":"gold_map_freeze"},
+    {"role_id":"second_reviewer","title":"Second reviewer","assignee":"unassigned","incompatible_roles":["proposal_operator"],"required_before":"gold_map_freeze"},
+    {"role_id":"gold_map_adjudicator","title":"Gold-map adjudicator","assignee":"unassigned","incompatible_roles":["proposal_operator"],"required_before":"gold_map_freeze"},
+    {"role_id":"proposal_operator","title":"Proposal operator","assignee":"unassigned","incompatible_roles":["independent_challenge_author","disposition_authority"],"required_before":"repofit_condition"},
+    {"role_id":"independent_challenge_author","title":"Independent challenge author","assignee":"unassigned","incompatible_roles":["proposal_operator","deterministic_grader_owner","disposition_authority"],"required_before":"challenge_set_freeze"},
+    {"role_id":"runner_operator","title":"Runner operator","assignee":"unassigned","incompatible_roles":[],"required_before":"any_run"},
+    {"role_id":"deterministic_grader_owner","title":"Deterministic grader owner","assignee":"unassigned","incompatible_roles":["independent_challenge_author"],"required_before":"oracle_freeze"},
+    {"role_id":"subjective_reviewer","title":"Subjective reviewer","assignee":"unassigned","incompatible_roles":[],"required_before":"subjective_scoring"},
+    {"role_id":"disposition_authority","title":"Disposition authority","assignee":"unassigned","incompatible_roles":["proposal_operator","independent_challenge_author"],"required_before":"disposition"}
+  ],
+  "unresolved_conflicts": [
+    "All roles are unassigned.",
+    "Workspace control has not been converted into signed repository-owner authority for the selected call sites.",
+    "No separate export reviewer is assigned, so non-public export remains denied."
+  ]
+}

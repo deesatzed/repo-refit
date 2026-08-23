@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.DS_Store
+.agents/
+.codex/
+
+# Model Lab local state and large artifacts
+.model-lab/
+model_lab_data/
+reports/
+runs/
+
+# Local research-source repositories. RepoFit adapts documented methods but
+# does not republish these repositories or add unresolved nested Git pointers.
+DocCloak/
+Living_Node_Swarm/
+My_OR_Bench/
+SiliconScope/
+altersend/
+hackerterm-console/
+mimi-prompts/
+
+# Local third-party idea fodder; not a RepoFit source artifact.
+tjboudreaux-cc-thinking-skills-8a5edab282632443.txt

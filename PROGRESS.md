@@ -228,5 +228,10 @@
   server returned 200 for `/`, `/styles.css`, and `/script.js`, then was stopped.
 - The workspace root is now a Git worktree on `main`, tracking `origin/main`,
   following the prior initial repository publication.
-- Public deployment remains unverified until the workflow succeeds and
-  `https://deesatzed.github.io/repo-refit/` returns the new page.
+- Initial Pages run `32660460109` failed at `Configure GitHub Pages` because the
+  new repository had not yet enabled Pages. No site source was changed. After
+  enabling Actions workflow mode, rerunning the identical commit completed all
+  checkout, configure, upload, and deployment steps successfully in 13 seconds.
+- Public deployment is verified at `https://deesatzed.github.io/repo-refit/`:
+  the page, `styles.css`, and `script.js` each returned HTTP 200, and the served
+  HTML contained the RepoFit title, primary headline, and Section 0 status.
